@@ -288,7 +288,7 @@ window.SITE = {
     text: [
       "Limited-edition archival pigment prints. Sizes are image sizes; prices are unframed, in US dollars. Write to enquire about framing and delivery."
     ],
-    prices: ["$450", "$950", "$1,800"],
+    prices: ["$250", "$500", "$1,000"],
     editions: ["Edition of 15", "Edition of 10", "Edition of 5"],
     items: [
       { folder: "wildlife-studies", file: "16.jpg", ratio: 1.25, title: "Herd, Amboseli", from: "Wildlife Studies, East Africa", sizes: ["20 × 16 in", "30 × 24 in", "40 × 32 in"] },  // cattle and giraffes, 5:4
