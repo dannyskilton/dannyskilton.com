@@ -3,207 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Danny Skilton, Photographer and Filmmaker</title>
-  <meta name="description" content="Photography and film from Nairobi, Kenya. New website in progress.">
+  <title>Danny Skilton, Photographer and Filmmaker, Nairobi</title>
+  <meta name="description" content="Danny Skilton is a photographer, director and cinematographer based in Nairobi, Kenya, working on documentary projects, film, expeditions, wildlife and multilateral environmental negotiations.">
   <meta name="author" content="Danny Skilton">
   <meta name="copyright" content="© Danny Skilton. All rights reserved.">
   <meta name="robots" content="noai, noimageai">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://dannyskilton.com/">
+
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Danny Skilton">
   <meta property="og:title" content="Danny Skilton, Photographer and Filmmaker">
-  <meta property="og:description" content="Photography and film from Nairobi, Kenya. New website in progress.">
+  <meta property="og:description" content="Photography and film from Nairobi, Kenya.">
   <meta property="og:url" content="https://dannyskilton.com/">
-  <meta property="og:image" content="https://dannyskilton.com/photos/holding/01.jpg">
+  <meta property="og:image" content="https://dannyskilton.com/photos/home/01.jpg">
   <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="photos/holding/01.jpg" as="image">
-  <style>
-    @font-face {
-      font-family: "Archivo DS";
-      src: url("assets/fonts/archivo.woff2") format("woff2");
-      font-weight: 100 900;
-      font-stretch: 62% 125%;
-      font-display: swap;
-    }
-    :root {
-      --paper: #ffffff;
-      --ink: #000000;
-      --mute: #8a8a86;
-      --wash: #f1f1ef;
-      --font: "Archivo DS", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --m: 28px;
-      --fade: 1.6s;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font);
-      font-size: 15px;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+  <link rel="stylesheet" href="assets/wild.css">
 
-    /* One screen: name across the top, the photograph in the middle, the
-       words and contact details along the bottom. */
-    .page {
-      min-height: 100vh;
-      min-height: 100svh;
-      height: 100svh;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      padding: 22px var(--m) var(--m);
-    }
-    .top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
-    .mark { font-weight: 620; font-stretch: 125%; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; }
-    .role { font-size: 13px; color: var(--mute); }
-
-    /* The photograph sits on the paper at its true shape, as large as the
-       space allows, and slowly dissolves from one frame to the next. */
-    .stage { container-type: size; min-height: 0; display: grid; place-items: center; padding: 28px 0; }
-    .plate {
-      position: relative;
-      width: min(100cqw, 150cqh);
-      aspect-ratio: 3 / 2;
-      background: var(--wash);
-      overflow: hidden;
-    }
-    .plate img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity var(--fade) cubic-bezier(.45, 0, .25, 1);
-      pointer-events: none;            /* right-click, drag and long-press land on the paper, not the file */
-      -webkit-user-drag: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
-    .plate img.in { opacity: 1; }
-    .plate img.out { opacity: 0; transition: opacity var(--fade) cubic-bezier(.55, 0, .85, .35); }
-
-    .foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px 48px; }
-    .say {
-      font-size: clamp(28px, 3.4vw, 50px);
-      font-weight: 450;
-      font-stretch: 90%;
-      letter-spacing: -.03em;
-      line-height: 1.02;
-    }
-    .say + p { margin-top: 12px; color: var(--mute); max-width: 34ch; }
-    .reach { display: grid; gap: 4px; text-align: right; }
-    .reach a { position: relative; justify-self: end; }
-    .reach a::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: -1px;
-      height: 1px;
-      background: currentColor;
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform .45s cubic-bezier(.2, .7, .1, 1);
-    }
-    .reach a:hover::after, .reach a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-    .reach small { margin-top: 10px; font-size: 12px; color: var(--mute); }
-
-    /* Phones: the photograph spans the width and the words follow it. */
-    @media (max-width: 760px) {
-      :root { --m: 18px; }
-      .page { height: auto; grid-template-rows: auto auto 1fr; }
-      .stage { container-type: normal; padding: 22px 0 28px; place-items: start center; }
-      .plate { width: 100%; }
-      .foot { grid-template-columns: 1fr; gap: 28px; align-self: start; }
-      .reach { text-align: left; }
-      .reach a { justify-self: start; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .plate img, .plate img.out { transition: none; }
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Danny Skilton",
+    "jobTitle": "Photographer, Director and Cinematographer",
+    "url": "https://dannyskilton.com/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" },
+    "sameAs": ["https://www.instagram.com/dannyjskilton/"]
+  }
+  </script>
 </head>
 <body>
-  <div class="page">
-    <header class="top">
-      <span class="mark">Danny Skilton</span>
-      <span class="role">Photographer and filmmaker</span>
-    </header>
+  <main id="main"></main>
 
-    <main class="stage">
-      <div class="plate" role="img" aria-label="Photographs by Danny Skilton">
-        <img class="in" src="photos/holding/01.jpg" alt="" width="2000" height="1333" fetchpriority="high">
-      </div>
-    </main>
+  <noscript>
+    <p style="padding:40px;font-family:Helvetica,Arial,sans-serif">
+      Danny Skilton, photographer and filmmaker, Nairobi. This site needs JavaScript to show photographs.
+      Instagram: <a href="https://www.instagram.com/dannyjskilton/">@dannyjskilton</a>
+    </p>
+  </noscript>
 
-    <footer class="foot">
-      <div>
-        <h1 class="say">New website in progress.</h1>
-        <p>Photography and film from Nairobi, Kenya. For commissions, prints and everything else, get in touch.</p>
-      </div>
-      <div class="reach">
-        <a href="mailto:djnskilton@gmail.com">djnskilton@gmail.com</a>
-        <a href="https://www.instagram.com/dannyjskilton/" target="_blank" rel="noopener">Instagram</a>
-        <small>© <span id="year">2026</span> Danny Skilton. All rights reserved.</small>
-      </div>
-    </footer>
-  </div>
-
-  <script>
-    (function () {
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      var plate = document.querySelector('.plate');
-      plate.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-      plate.addEventListener('dragstart', function (e) { e.preventDefault(); });
-
-      // Seconds each photograph stays before the next one dissolves in.
-      var HOLD = 6;
-      var files = ['01', '02', '03', '04', '05'];
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || files.length < 2) return;
-
-      var imgs = [plate.querySelector('img')];
-      // Fetch the rest once the first photograph is on screen.
-      function load(i) {
-        var img = new Image();
-        img.alt = '';
-        img.width = 2000; img.height = 1333;
-        img.decoding = 'async';
-        img.src = 'photos/holding/' + files[i] + '.jpg';
-        imgs[i] = img;
-        return img;
-      }
-      var current = 0;
-      function next() {
-        if (document.hidden) return;
-        var n = (current + 1) % files.length;
-        var incoming = imgs[n] || load(n);
-        var outgoing = imgs[current];
-        var go = function () {
-          incoming.classList.remove('in', 'out');
-          plate.appendChild(incoming);   // the new photograph sits on top of the old one
-          requestAnimationFrame(function () { requestAnimationFrame(function () {
-            incoming.classList.add('in');
-            outgoing.classList.remove('in');
-            outgoing.classList.add('out');
-          }); });
-          setTimeout(function () { if (outgoing !== imgs[current]) outgoing.remove(); }, 1800);
-          current = n;
-          if (!imgs[(n + 1) % files.length]) load((n + 1) % files.length);
-        };
-        if (incoming.decode) incoming.decode().then(go, go); else go();
-      }
-      window.addEventListener('load', function () {
-        load(1);
-        setInterval(next, HOLD * 1000);
-      });
-    })();
-  </script>
+  <script src="content.js"></script>
+  <script src="assets/wild.js"></script>
 </body>
 </html>
