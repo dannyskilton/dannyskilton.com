@@ -411,6 +411,7 @@ window.SITE = {
       { name: "Sterling Rope", logo: "sterling.png", ratio: 4.118, url: "https://sterlingrope.com/" },
       { name: "American Alpine Club", logo: "aac.png", ratio: 1.0, url: "https://americanalpineclub.org/" },
       { name: "Global Climbing Initiative", logo: "gci.png", ratio: 2.581, url: "https://globalclimbing.org/" },
+      { name: "African Ascents", logo: "african-ascents.png", ratio: 3.539, url: "https://www.africanascents.com/", scale: 1.45 },
       { name: "Summit Journal", logo: "summit-journal.png", ratio: 1.0, url: "https://www.summitjournal.com/", scale: 0.82 },
     ],
   },
