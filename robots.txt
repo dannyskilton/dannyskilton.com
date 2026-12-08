@@ -27,3 +27,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://dannyskilton.com/sitemap.xml

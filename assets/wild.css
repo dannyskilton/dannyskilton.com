@@ -514,3 +514,14 @@ body.is-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Plain-text copy of each page, written into the HTML for search engines and
+   for anyone without JavaScript. The script replaces it with the full page. */
+.js .pre { display: none; }
+.pre { max-width: 680px; padding: 40px 20px 80px; line-height: 1.5; }
+.pre h1 { font-size: 28px; margin: 0 0 8px; }
+.pre h2 { font-size: 18px; margin: 32px 0 8px; }
+.pre p, .pre ul { margin: 0 0 12px; }
+.pre ul { padding-left: 18px; }
+.pre a { text-decoration: underline; }
+.pre .pre-nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; }

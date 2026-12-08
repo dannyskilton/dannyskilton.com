@@ -10,6 +10,13 @@
   const bySlug = Object.fromEntries(projects.map(p => [p.slug, p]));
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
+  // Where the site lives: the folder above assets/wild.js. Each page has its
+  // own address one level down (about/, film/, held-against-the-earth/), so
+  // every file path and link is built from here.
+  const ROOT = new URL('../', doc.currentScript.src);
+  const at = p => new URL(p, ROOT).href;
+  const route = key => ROOT.pathname + (key ? key + '/' : '');
+
   /* ------------------------------------------------------------------
      Helpers
      ------------------------------------------------------------------ */
@@ -30,8 +37,8 @@
     return n;
   }
 
-  const fullPath = (folder, file) => `photos/${folder}/${file}`;
-  const thumbPath = (folder, file) => `photos/${folder}/thumbs/${file}`;
+  const fullPath = (folder, file) => at(`photos/${folder}/${file}`);
+  const thumbPath = (folder, file) => at(`photos/${folder}/thumbs/${file}`);
   const widthAt = (ratio, longEdge) => Math.round(ratio >= 1 ? longEdge : longEdge * ratio);
   const pad = n => String(n).padStart(2, '0');
 
@@ -108,24 +115,24 @@
      Header and menu
      ------------------------------------------------------------------ */
   const navItems = () => [
-    { href: '#work', key: 'work', text: 'Work', count: projects.length },
-    films.length ? { href: '#film', key: 'film', text: 'Film', count: films.length } : null,
-    { href: '#prints', key: 'prints', text: 'Prints' },
-    { href: '#about', key: 'about', text: 'About' },
+    { href: route('') + '#work', key: 'work', text: 'Work', count: projects.length },
+    films.length ? { href: route('film'), key: 'film', text: 'Film', count: films.length } : null,
+    { href: route('prints'), key: 'prints', text: 'Prints' },
+    { href: route('about'), key: 'about', text: 'About' },
   ].filter(Boolean);
 
   const navLink = it => h('a', { href: it.href, 'data-route': it.key }, it.text, it.count ? h('sup', { text: String(it.count) }) : null);
 
   const menuBtn = h('button', { class: 'menu-btn', type: 'button', text: 'Menu', 'aria-expanded': 'false', 'aria-controls': 'menu', onclick: () => openMenu() });
   const top = h('header', { class: 'top' },
-    h('a', { class: 'mark', href: '#', text: S.name, 'aria-label': `${S.name}, home` }),
+    h('a', { class: 'mark', href: route(''), text: S.name, 'aria-label': `${S.name}, home` }),
     h('nav', { 'aria-label': 'Main' }, navItems().map(navLink)),
     menuBtn
   );
 
   const menu = h('div', { class: 'menu', id: 'menu', hidden: true, role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Menu' },
     h('div', { class: 'menu-head' },
-      h('a', { class: 'mark', href: '#', text: S.name }),
+      h('a', { class: 'mark', href: route(''), text: S.name }),
       h('button', { type: 'button', text: 'Close', onclick: () => closeMenu() })),
     h('ul', null, navItems().map(it => h('li', null, navLink(it)))),
     h('div', { class: 'menu-foot' },
@@ -502,7 +509,7 @@
     const coverOf = p => p.images.find(i => i.file === p.cover) || p.images[0];
     const rows = projects.map(p => {
       const cover = coverOf(p);
-      const el = h('a', { class: 'row', href: '#' + p.slug },
+      const el = h('a', { class: 'row', href: route(p.slug) },
         h('span', { class: 'meta', text: [p.place, p.years].filter(Boolean).join(', ') }),
         h('span', { class: 'title display', text: p.title }),
         h('span', { class: 'count', text: plural(p.images.length, 'photograph', 'photographs') }));
@@ -510,7 +517,7 @@
       return el;
     });
     if (films.length) {
-      const el = h('a', { class: 'row', href: '#film' },
+      const el = h('a', { class: 'row', href: route('film') },
         h('span', { class: 'meta', text: 'Directing and cinematography' }),
         h('span', { class: 'title display', text: 'Film' }),
         h('span', { class: 'count', text: plural(films.length, 'film', 'films') }));
@@ -565,8 +572,8 @@
 
   function renderProject(p) {
     const k = projects.indexOf(p);
-    const next = k + 1 < projects.length ? { href: '#' + projects[k + 1].slug, title: projects[k + 1].title }
-      : films.length ? { href: '#film', title: 'Film' } : { href: '#' + projects[0].slug, title: projects[0].title };
+    const next = k + 1 < projects.length ? { href: route(projects[k + 1].slug), title: projects[k + 1].title }
+      : films.length ? { href: route('film'), title: 'Film' } : { href: route(projects[0].slug), title: projects[0].title };
     const caption = (item, i) => [p.title, h('span', { text: item.caption ? `, ${item.caption}` : '' })];
     const facts = [['For', p.client], ['Place', p.place], ['Years', p.years || p.meta], ['Photographs', String(p.images.length)]].filter(([, v]) => v);
     view.append(...pageHead(p.title, facts, p.text));
@@ -585,11 +592,11 @@
       ...pageHead('Film', null, F.text),
       h('div', { class: 'films' }, films.map(f => h('article', { class: 'film' },
         h('a', {
-          class: 'still film-link ph', href: '#' + f.slug, style: { '--r': shape(f) },
+          class: 'still film-link ph', href: route(f.slug), style: { '--r': shape(f) },
           'aria-label': `${f.title}, open film page`,
         }, photo('film', f.still, { sizes: '100vw', alt: `Still from ${f.title}` }), cue('View film')),
         h('div', { class: 'f-meta grid' },
-          h('h2', { class: 'f-title' }, h('a', { href: '#' + f.slug, text: f.title })),
+          h('h2', { class: 'f-title' }, h('a', { href: route(f.slug), text: f.title })),
           h('p', { class: 'f-role', text: f.role }),
           h('div', { class: 'f-more' },
             f.detail ? h('p', { text: f.detail }) : null,
@@ -660,7 +667,7 @@
         })))) : null,
       h('nav', { class: 'onward grid', 'aria-label': 'Next' },
         h('span', { class: 'label', text: next ? 'Next film' : 'Film' }),
-        h('a', { class: 'display', href: next ? '#' + next.slug : '#film', text: next ? next.title : 'All films' })),
+        h('a', { class: 'display', href: route(next ? next.slug : 'film'), text: next ? next.title : 'All films' })),
     ].filter(Boolean));
   }
 
@@ -718,7 +725,7 @@
   function clientGrid(list) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const slots = still ? list.length : Math.min(6, list.length);
-    const src = c => 'photos/clients/' + c.logo;
+    const src = c => at('photos/clients/' + c.logo);
     const logo = c => {
       const r = c.ratio || 2;
       const lh = Math.min(54 * Math.pow(r, -0.45) * (c.scale || 1), 60);   // wide marks shorter, compact ones taller
@@ -813,22 +820,38 @@
   /* ------------------------------------------------------------------
      Router
      ------------------------------------------------------------------ */
+  // The page comes from the address: /about/, /film/, /<project>/ and so on.
+  // A # on the home page is either #work (the project list) or an old-style
+  // link such as #about, which is moved to its own address.
+  const pageKey = () => decodeURIComponent(location.pathname.slice(ROOT.pathname.length))
+    .replace(/index\.html$/, '').split('/')[0];
+  const hashKey = () => decodeURIComponent(location.hash.replace(/^#/, ''));
+  const isPage = key => !!(bySlug[key] || films.some(f => f.slug === key) || (key === 'film' && films.length)
+    || key === 'prints' || key === 'about');
+
+  function legacy() {
+    const key = hashKey();
+    if (pageKey() || !key || key === 'work') return;
+    if (isPage(key)) history.replaceState(null, '', route(key));
+    else if (key === 'contact') history.replaceState(null, '', route('about') + '#contact');
+  }
+
   function parse() {
-    const key = decodeURIComponent(location.hash.replace(/^#/, ''));
+    const key = pageKey();
     if (bySlug[key]) return { view: 'project', key, nav: 'work' };
     if (key === 'film' && films.length) return { view: 'film', key, nav: 'film' };
     const film = films.find(f => f.slug === key);
     if (film) return { view: 'filmdetail', key, nav: 'film', film };
     if (key === 'prints') return { view: 'prints', key, nav: 'prints' };
-    if (key === 'about') return { view: 'about', key, nav: 'about' };
-    if (key === 'contact') return { view: 'about', key, nav: 'about', toFooter: true };
-    if (key === 'work') return { view: 'home', key, nav: 'work', toWork: true };
+    if (key === 'about') return { view: 'about', key, nav: 'about', toFooter: hashKey() === 'contact' };
+    if (!key && hashKey() === 'work') return { view: 'home', key, nav: 'work', toWork: true };
     return { view: 'home', key: '', nav: '' };
   }
 
   const baseTitle = `${S.name}, Photographer and Filmmaker, ${S.location.split(',')[0]}`;
 
   function render() {
+    legacy();
     cleanups.forEach(fn => fn());
     cleanups = [];
     if (LB.isOpen) LB.close();
@@ -856,7 +879,7 @@
      Boot
      ------------------------------------------------------------------ */
   const main = doc.getElementById('main');
-  main.append(view, footer);
+  main.replaceChildren(view, footer);   // in place of the page's plain-text copy
   doc.body.prepend(top, menu);
   doc.body.append(LB.root);
   if (S.protectImages) {
@@ -865,6 +888,20 @@
     doc.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest(guarded)) e.preventDefault(); });
     doc.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
   }
+  // Links inside the site change the page without reloading it.
+  doc.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith(ROOT.pathname)) return;
+    const key = decodeURIComponent(url.pathname.slice(ROOT.pathname.length)).replace(/index\.html$/, '').split('/')[0];
+    if (key && !isPage(key)) return;
+    e.preventDefault();
+    if (url.href !== location.href) history.pushState(null, '', url.href);
+    render();
+  });
+  window.addEventListener('popstate', render);
   window.addEventListener('hashchange', render);
   render();
 })();

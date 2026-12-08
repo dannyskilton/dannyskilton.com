@@ -25,6 +25,8 @@
 window.SITE = {
   name: "Danny Skilton",
   subtitle: ["Photographer · Filmmaker"],
+  // The line Google and link previews show under the site's name.
+  description: "Danny Skilton is a director, cinematographer and photographer based in Nairobi, working across documentary and fiction, in the field and on set.",
   email: "djnskilton@gmail.com",
   instagram: { handle: "@dannyjskilton", url: "https://www.instagram.com/dannyjskilton/" },
   location: "Nairobi, Kenya",
@@ -189,6 +191,8 @@ window.SITE = {
       years: "2025–present",
       client: "IISD Earth Negotiations Bulletin",
       credit: "Photo by IISD/ENB | Danny Skilton",
+    // What Google shows under this page's title. Leave it out to build one from the text.
+    description: "Photographs by Danny Skilton from the negotiating floor of the IPCC, IUCN, CITES and the ozone treaty, for the IISD Earth Negotiations Bulletin.",
       text: [
         "The rules for the planet's climate, wildlife and air are negotiated in rooms closed to almost everyone they affect, and reporting from inside is how the rest of the world sees them being made. These photographs are made on the negotiating floor for the [Earth Negotiations Bulletin](https://enb.iisd.org/), at meetings of the IPCC, IUCN, CITES and the ozone treaty, from Addis Ababa to Samarkand."
       ],

@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Danny Skilton, Photographer and Filmmaker, Nairobi</title>
-  <meta name="description" content="Danny Skilton is a photographer, director and cinematographer based in Nairobi, Kenya, working on documentary projects, film, expeditions, wildlife and multilateral environmental negotiations.">
+  <meta name="description" content="Danny Skilton is a director, cinematographer and photographer based in Nairobi, working across documentary and fiction, in the field and on set.">
   <meta name="author" content="Danny Skilton">
   <meta name="copyright" content="© Danny Skilton. All rights reserved.">
   <meta name="robots" content="noai, noimageai">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://dannyskilton.com/">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Danny Skilton">
-  <meta property="og:title" content="Danny Skilton, Photographer and Filmmaker">
-  <meta property="og:description" content="Photography and film from Nairobi, Kenya.">
+  <meta property="og:title" content="Danny Skilton, Photographer and Filmmaker, Nairobi">
+  <meta property="og:description" content="Danny Skilton is a director, cinematographer and photographer based in Nairobi, working across documentary and fiction, in the field and on set.">
   <meta property="og:url" content="https://dannyskilton.com/">
   <meta property="og:image" content="https://dannyskilton.com/photos/home/01.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
+  <script>document.documentElement.className += ' js';</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/wild.css">
@@ -26,24 +27,68 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Danny Skilton",
-    "jobTitle": "Photographer, Director and Cinematographer",
-    "url": "https://dannyskilton.com/",
-    "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" },
-    "sameAs": ["https://www.instagram.com/dannyjskilton/"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://dannyskilton.com/#website",
+        "name": "Danny Skilton",
+        "url": "https://dannyskilton.com/",
+        "publisher": {
+          "@id": "https://dannyskilton.com/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://dannyskilton.com/#person",
+        "name": "Danny Skilton",
+        "url": "https://dannyskilton.com/",
+        "image": "https://dannyskilton.com/photos/about/01.jpg",
+        "jobTitle": "Director, Cinematographer and Photographer",
+        "description": "Danny Skilton is a director, cinematographer and photographer based in Nairobi, working across documentary and fiction, in the field and on set.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Nairobi",
+          "addressCountry": "KE"
+        },
+        "email": "mailto:djnskilton@gmail.com",
+        "sameAs": [
+          "https://www.instagram.com/dannyjskilton/"
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body>
-  <main id="main"></main>
-
-  <noscript>
-    <p style="padding:40px;font-family:Helvetica,Arial,sans-serif">
-      Danny Skilton, photographer and filmmaker, Nairobi. This site needs JavaScript to show photographs.
-      Instagram: <a href="https://www.instagram.com/dannyjskilton/">@dannyjskilton</a>
-    </p>
-  </noscript>
+  <main id="main">
+    <div class="pre">
+      <nav class="pre-nav" aria-label="Main">
+        <a href="./">Danny Skilton</a>
+        <a href="#work">Work</a>
+        <a href="film/">Film</a>
+        <a href="prints/">Prints</a>
+        <a href="about/">About</a>
+      </nav>
+      <h1>Danny Skilton</h1>
+      <p>Photographer · Filmmaker. Nairobi, Kenya.</p>
+      <p>Danny Skilton is a director, cinematographer and photographer based in Nairobi. He works across documentary and fiction, in the field and on set, and is at home where conditions are demanding: high mountains, remote field sites and closed negotiating rooms.</p>
+      <h2 id="work">Work</h2>
+      <ul>
+      <li><a href="held-against-the-earth/">Held Against the Earth</a>, Kenya, Ongoing</li>
+      <li><a href="the-third-liberation/">The Third Liberation</a>, Kenya, 2024–present</li>
+      <li><a href="wildlife-studies/">Wildlife Studies, East Africa</a>, East Africa, 2022–present</li>
+      <li><a href="earth-negotiations/">Earth Negotiations</a>, 2025–present</li>
+      <li><a href="select-images/">Select Images</a>, Kenya, Uzbekistan, Thailand, South Africa</li>
+      <li><a href="film/">Film</a>, directing and cinematography</li>
+      </ul>
+      <p><a href="about/">About Danny Skilton</a></p>
+      <footer>
+        <p>For commissions, prints and screenings: <a href="mailto:djnskilton@gmail.com">djnskilton@gmail.com</a></p>
+        <p><a href="https://www.instagram.com/dannyjskilton/">Instagram @dannyjskilton</a>. Nairobi, Kenya.</p>
+        <p>© 2026 Danny Skilton. All rights reserved.</p>
+      </footer>
+    </div>
+  </main>
 
   <script src="content.js"></script>
   <script src="assets/wild.js"></script>
