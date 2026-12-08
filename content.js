@@ -407,6 +407,7 @@ window.SITE = {
       { name: "IISD Earth Negotiations Bulletin", logo: "iisd.png", ratio: 2.804, url: "https://enb.iisd.org/" },
       { name: "SCARPA", logo: "scarpa.png", ratio: 10.496, url: "https://www.scarpa.com/" },
       { name: "Kenya Wildlife Service", logo: "kws.png", ratio: 2.348, url: "https://www.kws.go.ke/", scale: 0.92 },
+      { name: "Ol Jogi Wildlife Conservancy", logo: "ol-jogi.png", ratio: 0.6237, url: "https://oljogi.org/" },
       { name: "Rab", logo: "rab.png", ratio: 1.714, url: "https://rab.equipment/", scale: 1.15 },
       { name: "Sterling Rope", logo: "sterling.png", ratio: 4.118, url: "https://sterlingrope.com/" },
       { name: "American Alpine Club", logo: "aac.png", ratio: 1.0, url: "https://americanalpineclub.org/" },
