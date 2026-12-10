@@ -850,6 +850,20 @@
 
   const baseTitle = `${S.name}, Photographer and Filmmaker, ${S.location.split(',')[0]}`;
 
+  /* Visitor statistics (GoatCounter). The script in each page counts the
+     page it first opens on; pages opened from inside the site, without a
+     reload, are counted here. */
+  let lastView = null;
+  function trackView() {
+    const path = location.pathname;
+    if (lastView === null) { lastView = path; return; }   // first page: GoatCounter counts it
+    if (path === lastView) return;                          // same page, e.g. a jump to the footer
+    const from = location.origin + lastView;
+    lastView = path;
+    const gc = window.goatcounter;
+    if (gc && typeof gc.count === 'function') gc.count({ path: path, title: doc.title, referrer: from });
+  }
+
   function render() {
     legacy();
     cleanups.forEach(fn => fn());
@@ -873,6 +887,7 @@
     });
     if (r.toFooter) requestAnimationFrame(() => footer.scrollIntoView());
     else if (!r.toWork) window.scrollTo(0, 0);
+    trackView();
   }
 
   /* ------------------------------------------------------------------
