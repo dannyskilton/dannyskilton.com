@@ -133,14 +133,14 @@ window.SITE = {
       ],
       cover: "13.jpg",
       images: [
-        { file: "08.jpg", ratio: 1.4093 },  // TTL_09 (moved to the top)
+        { file: "09.jpg", ratio: 1.5 },  // TTL_10 (moved to the top)
         { file: "01.jpg", ratio: 1.5 },  // TTL_02
         { file: "02.jpg", ratio: 1.5 },  // TTL_03
         { file: "04.jpg", ratio: 1.5 },  // TTL_05
         { file: "05.jpg", ratio: 1.5 },  // TTL_06
         { file: "06.jpg", ratio: 1.5 },  // TTL_07
         { file: "07.jpg", ratio: 1.5 },  // TTL_08
-        { file: "09.jpg", ratio: 1.5 },  // TTL_10
+        { file: "08.jpg", ratio: 1.4093 },  // TTL_09
         { file: "10.jpg", ratio: 1.5 },  // TTL_11
         { file: "11.jpg", ratio: 1.5 },  // TTL_12
         { file: "12.jpg", ratio: 1.5 },  // TTL_13
@@ -252,9 +252,7 @@ window.SITE = {
         { file: "28.jpg", ratio: 1.5 },  // Plate-Up (from the home cycle)
         { file: "20.jpg", ratio: 1.5 },  // Fed food arms
         { file: "21.jpg", ratio: 0.6667 },  // Fed food port
-        { file: "05.jpg", ratio: 1.5, caption: "Ol Jogi, Kenya" },  // Ol jogi Elephant
         { file: "32.jpg", ratio: 1.5 },  // elephant and ranger (Home Page_07) (from the home cycle)
-        { file: "06.jpg", ratio: 1.5, caption: "Ol Jogi, Kenya" },  // Ol Jogi Johnny Speeding
         { file: "33.jpg", ratio: 1.5 },  // mirror in the vehicle (Home Page_10) (from the home cycle)
         { file: "34.jpg", ratio: 1.5 },  // Stu (from the home cycle)
         { file: "35.jpg", ratio: 1.5 },  // helicopter (Home Page_12) (from the home cycle)
