@@ -133,13 +133,13 @@ window.SITE = {
       ],
       cover: "13.jpg",
       images: [
+        { file: "08.jpg", ratio: 1.4093 },  // TTL_09 (moved to the top)
         { file: "01.jpg", ratio: 1.5 },  // TTL_02
         { file: "02.jpg", ratio: 1.5 },  // TTL_03
         { file: "04.jpg", ratio: 1.5 },  // TTL_05
         { file: "05.jpg", ratio: 1.5 },  // TTL_06
         { file: "06.jpg", ratio: 1.5 },  // TTL_07
         { file: "07.jpg", ratio: 1.5 },  // TTL_08
-        { file: "08.jpg", ratio: 1.4093 },  // TTL_09
         { file: "09.jpg", ratio: 1.5 },  // TTL_10
         { file: "10.jpg", ratio: 1.5 },  // TTL_11
         { file: "11.jpg", ratio: 1.5 },  // TTL_12
