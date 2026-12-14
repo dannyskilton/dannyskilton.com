@@ -238,10 +238,11 @@ window.SITE = {
       years: "2026",
       credit: "© Danny Skilton / Different Dimension Productions",
       text: [
-        "Wizkid on stage in Nairobi, from the pit, the wings and the crowd. The first chapter of a live music and touring project with Different Dimension Productions."
+        "Wizkid on stage in Nairobi. The first chapter of a live music and touring project with Different Dimension Productions."
       ],
-      cover: "03.jpg",
+      cover: "17.jpg",
       images: [
+        { file: "17.jpg", ratio: 1.5 },  // DannySkilton_Live--14 (the header)
         { file: "01.jpg", ratio: 1.5 },  // DannySkilton_Live
         { file: "02.jpg", ratio: 1.5 },  // DannySkilton_Live-
         { file: "03.jpg", ratio: 1.5 },  // DannySkilton_Live--2
