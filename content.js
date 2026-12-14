@@ -231,6 +231,36 @@ window.SITE = {
       ],
     },
     {
+      slug: "wizkid",
+      title: "Wizkid",
+      meta: "Nairobi, 2026",
+      place: "Nairobi, Kenya",
+      years: "2026",
+      credit: "© Danny Skilton / Different Dimension Productions",
+      text: [
+        "Wizkid on stage in Nairobi, from the pit, the wings and the crowd. The first chapter of a live music and touring project with Different Dimension Productions."
+      ],
+      cover: "03.jpg",
+      images: [
+        { file: "01.jpg", ratio: 1.5 },  // DannySkilton_Live
+        { file: "02.jpg", ratio: 1.5 },  // DannySkilton_Live-
+        { file: "03.jpg", ratio: 1.5 },  // DannySkilton_Live--2
+        { file: "04.jpg", ratio: 1.5 },  // DannySkilton_Live-1515
+        { file: "05.jpg", ratio: 0.6667 },  // DannySkilton_Live--3
+        { file: "06.jpg", ratio: 0.6667 },  // DannySkilton_Live--4
+        { file: "07.jpg", ratio: 0.6667 },  // DannySkilton_Live--5
+        { file: "08.jpg", ratio: 1.5 },  // DannySkilton_Live--6
+        { file: "09.jpg", ratio: 1.5 },  // DannySkilton_Live--7
+        { file: "10.jpg", ratio: 1.5 },  // DannySkilton_Live--8
+        { file: "11.jpg", ratio: 1.5 },  // DannySkilton_Live--9
+        { file: "12.jpg", ratio: 1.5 },  // DannySkilton_Live--10
+        { file: "13.jpg", ratio: 1.5 },  // DannySkilton_Live--11
+        { file: "14.jpg", ratio: 1.5 },  // DannySkilton_Live--12
+        { file: "15.jpg", ratio: 0.6667 },  // DannySkilton_Live--13
+        { file: "16.jpg", ratio: 1.5 },  // DannySkilton_Live-2426
+      ],
+    },
+    {
       slug: "select-images",
       title: "Select Images",
       meta: "",
