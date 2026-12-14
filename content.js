@@ -406,6 +406,7 @@ window.SITE = {
       { name: "Reuters", logo: "reuters.png", ratio: 3.951, url: "https://www.reuters.com/" },
       { name: "Mammut", logo: "mammut.png", ratio: 1.202, url: "https://www.mammut.com/" },
       { name: "Safaricom", logo: "safaricom.png", ratio: 4.539, url: "https://www.safaricom.co.ke/" },
+      { name: "Wizkid", logo: "wizkid.png", ratio: 2.417, url: "https://www.wizkidofficial.com/", scale: 1.35 },
       { name: "IISD Earth Negotiations Bulletin", logo: "iisd.png", ratio: 2.804, url: "https://enb.iisd.org/" },
       { name: "SCARPA", logo: "scarpa.png", ratio: 10.496, url: "https://www.scarpa.com/" },
       { name: "Kenya Wildlife Service", logo: "kws.png", ratio: 2.348, url: "https://www.kws.go.ke/", scale: 0.92 },
